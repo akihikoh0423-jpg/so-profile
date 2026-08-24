@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>リールに"歌"を入れる、10分でできるAI音楽の作り方｜無料PDFガイド</title>
+<meta name="description" content="ChatGPT × Suno AI で、あなたの言葉を"歌"に変える手順ぜんぶ。発信は続けてるけど「みんな同じに見える」と悩んでる人へ、59歳ライフハックおじさんが実際にやってる方法を無料PDFで公開。">
+<meta property="og:title" content="リールに\"歌\"を入れる、10分でできるAI音楽の作り方">
+<meta property="og:description" content="ChatGPT × Suno AI で、あなたの言葉を\"歌\"に変える手順ぜんぶ。無料PDFガイド。">
+<meta property="og:type" content="website">
+<meta property="og:image" content="profile.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%B5%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg-1:#FDF6EA;
+    --bg-2:#F5E9D4;
+    --card:#ffffff;
+    --ink:#2B2A28;
+    --ink-sub:#6B655C;
+    --line:#EFE6D5;
+    --accent:#4F6FBB;
+    --accent-2:#7A94D2;
+    --accent-soft:#E6ECF8;
+    --yellow:#F5B942;
+    --line-green:#06C755;
+    --shadow:0 6px 18px rgba(60,45,20,.08);
+    --shadow-hover:0 10px 22px rgba(60,45,20,.14);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  html,body{background:var(--bg-1)}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic UI",YuGothic,"Segoe UI",Roboto,sans-serif;
+    color:var(--ink);
+    line-height:1.75;
+    background:
+      radial-gradient(1200px 500px at 50% -10%, #FFF6E1 0%, transparent 60%),
+      linear-gradient(180deg, var(--bg-1) 0%, var(--bg-2) 100%);
+    min-height:100dvh;
+    padding:28px 18px 48px;
+    display:flex;
+    justify-content:center;
+  }
+  .wrap{width:100%;max-width:560px}
+
+  .tag-pill{
+    display:inline-block;margin:0 auto 14px;padding:5px 14px;
+    font-size:12px;font-weight:700;letter-spacing:.12em;color:var(--accent);
+    background:var(--accent-soft);border-radius:999px;text-align:center;
+  }
+  .tag-row{text-align:center}
+  h1{
+    font-size:26px;line-height:1.5;text-align:center;font-weight:800;
+    margin:6px 0 10px;
+  }
+  h1 mark{background:none;color:var(--accent);}
+  .sub{
+    text-align:center;color:var(--ink-sub);font-size:14.5px;margin-bottom:22px;
+  }
+
+  .cta{
+    display:flex;align-items:center;justify-content:center;gap:10px;
+    background:var(--line-green);color:#fff;text-decoration:none;
+    font-weight:700;font-size:16px;padding:16px 20px;border-radius:16px;
+    box-shadow:0 10px 24px rgba(6,199,85,.32);
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .cta:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(6,199,85,.4)}
+  .cta-note{text-align:center;font-size:11.5px;color:var(--ink-sub);margin-top:8px}
+  .sns-note{
+    margin-top:14px;background:var(--bg-2);border-radius:16px;
+    padding:16px 18px;text-align:center;font-size:13.5px;color:var(--ink);line-height:1.7;
+  }
+  .sns-note b{color:#C98A1A;font-weight:700}
+  .line-id-box{
+    margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:18px;text-align:center;
+  }
+  .line-id-box .divider{font-size:12px;color:var(--ink-sub);margin-bottom:10px}
+  .line-id-box .line-id{font-size:21px;font-weight:800;color:var(--ink);margin-bottom:10px}
+  .line-id-box .steps{font-size:12.5px;color:var(--ink-sub);line-height:1.7}
+
+  .card{
+    margin-top:26px;
+    background:var(--card);
+    border-radius:18px;
+    padding:20px 20px 18px;
+    box-shadow:var(--shadow);
+    border:1px solid var(--line);
+  }
+  .card-title{
+    display:flex;align-items:center;gap:8px;
+    font-size:15px;font-weight:800;color:var(--ink);
+    margin-bottom:14px;
+  }
+  .card-title .dot{width:8px;height:8px;border-radius:50%;background:var(--yellow);flex:0 0 8px}
+
+  ul.plain{list-style:none;display:grid;gap:10px}
+  ul.plain li{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;color:var(--ink-sub)}
+  ul.plain li::before{content:"";flex:0 0 8px;width:8px;height:8px;border-radius:50%;background:var(--yellow);margin-top:8px}
+
+  .chapters{display:grid;gap:12px}
+  .chapter{
+    display:flex;gap:12px;align-items:flex-start;
+    padding:12px 14px;background:var(--bg-1);border-radius:14px;border:1px solid var(--line);
+  }
+  .chapter .num{
+    flex:0 0 26px;height:26px;border-radius:50%;background:var(--accent);color:#fff;
+    display:flex;align-items:center;justify-content:center;font-size:12.5px;font-weight:800;
+  }
+  .chapter .body b{display:block;font-size:14px;margin-bottom:2px}
+  .chapter .body span{font-size:13px;color:var(--ink-sub)}
+
+  .quote{
+    margin-top:26px;padding:18px 18px;background:var(--accent-soft);border-radius:16px;
+    font-size:14.5px;color:var(--ink);
+  }
+  .quote p{margin-bottom:8px}
+  .quote p:last-child{margin-bottom:0}
+
+  .profile{
+    display:flex;gap:14px;align-items:center;margin-top:26px;
+  }
+  .profile img{width:56px;height:56px;border-radius:50%;object-fit:cover;border:3px solid #fff;box-shadow:var(--shadow)}
+  .profile .name{font-weight:800;font-size:15px}
+  .profile .role{font-size:12.5px;color:var(--ink-sub);margin-top:2px}
+
+  footer{text-align:center;color:var(--ink-sub);font-size:11.5px;margin-top:32px;letter-spacing:.06em}
+</style>
+</head>
+<body>
+  <main class="wrap">
+
+    <div class="tag-row"><span class="tag-pill">FREE PDF GUIDE</span></div>
+    <h1>リールに<mark>"歌"</mark>を入れる、<br>10分でできるAI音楽の作り方</h1>
+    <p class="sub">ChatGPT × Suno AI で、あなたの言葉を"歌"に変える手順ぜんぶ</p>
+
+    <a class="cta" href="https://lin.ee/tyDV4kUl" target="_blank" rel="noopener">
+      LINE登録して無料PDFを受け取る
+    </a>
+    <p class="cta-note">※タップでLINEアプリが開きます（登録は無料）</p>
+    <div class="sns-note">
+      SNSアプリ内でうまく開けない場合は<br>
+      画面右上のメニューから「<b>ブラウザで開く</b>」を選択してください
+    </div>
+    <div class="line-id-box">
+      <div class="divider">— または LINEアプリで直接検索 —</div>
+      <div class="line-id">LINE ID: @188vhouq</div>
+      <div class="steps">LINEアプリ → トーク → ＋ボタン → 友だち追加 → 検索 → IDで検索</div>
+    </div>
+
+    <section class="card">
+      <div class="card-title"><span class="dot"></span>こんな悩み、ありませんか？</div>
+      <ul class="plain">
+        <li>リールのBGM選びで、著作権がちょっと気になる</li>
+        <li>探しても他の人と同じ曲になりがちで、差別化できない</li>
+        <li>発信は続けてるのに「みんな同じに見える」と感じる</li>
+        <li>AIとか難しそうで、なんとなく手が出せていない</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <div class="card-title"><span class="dot"></span>この無料PDFガイドの中身</div>
+      <div class="chapters">
+        <div class="chapter">
+          <div class="num">1</div>
+          <div class="body"><b>ChatGPTで曲の"タネ"を作る（3ステップ）</b><span>好きな曲のジャンルを聞く → 似た曲を書いてもらう</span></div>
+        </div>
+        <div class="chapter">
+          <div class="num">2</div>
+          <div class="body"><b>Suno AIにサインインして「作成画面」に入る</b><span>Gmailでサインイン、日本語設定でそのまま使える</span></div>
+        </div>
+        <div class="chapter">
+          <div class="num">3</div>
+          <div class="body"><b>作成画面で入れる4つの設定</b><span>歌詞欄には"台本"をそのまま／スタイル欄にプロンプト</span></div>
+        </div>
+        <div class="chapter">
+          <div class="num">4</div>
+          <div class="body"><b>ひとつだけ大事な注意</b><span>無料プランと商用利用（Pro以上）の違い</span></div>
+        </div>
+        <div class="chapter">
+          <div class="num">5</div>
+          <div class="body"><b>最初の一歩</b><span>遊びで1回、ChatGPTに好きな曲のジャンルを聞くところから</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-title"><span class="dot"></span>こんな人に読んでほしい</div>
+      <ul class="plain">
+        <li>発信は続けてるけど「みんな同じに見える」と悩んでる人</li>
+        <li>BGM探しに、毎回時間を取られている人</li>
+        <li>AIとか機械が苦手だけど、ちょっと気になる人</li>
+        <li>スマホだけで、気軽に試してみたい人</li>
+      </ul>
+    </section>
+
+    <div class="quote">
+      <p>一度で理想の曲が出なくても大丈夫。何度か作り直せば、意外とすぐ「これだ」って曲に出会えます。</p>
+      <p>作ってるうちに、ちょっと楽しくなってきますよ。</p>
+    </div>
+
+    <section class="profile">
+      <img src="profile.png" alt="そうのプロフィール画像" onerror="this.style.display='none'">
+      <div>
+        <div class="name">Akihiko（そう｜ライフハックおじさん）</div>
+        <div class="role">59歳・プログラム経験ゼロでもAIを暮らしと発信に活用中</div>
+      </div>
+    </section>
+
+    <a class="cta" style="margin-top:26px" href="https://lin.ee/tyDV4kUl" target="_blank" rel="noopener">
+      LINE登録して無料PDFを受け取る
+    </a>
+    <p class="cta-note">※タップでLINEアプリが開きます（登録は無料）</p>
+    <div class="sns-note">
+      SNSアプリ内でうまく開けない場合は<br>
+      画面右上のメニューから「<b>ブラウザで開く</b>」を選択してください
+    </div>
+    <div class="line-id-box">
+      <div class="divider">— または LINEアプリで直接検索 —</div>
+      <div class="line-id">LINE ID: @188vhouq</div>
+      <div class="steps">LINEアプリ → トーク → ＋ボタン → 友だち追加 → 検索 → IDで検索</div>
+    </div>
+
+    <footer>© <span id="yr"></span> そう</footer>
+  </main>
+  <script>document.getElementById('yr').textContent=new Date().getFullYear();</script>
+</body>
+</html>
